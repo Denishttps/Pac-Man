@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload, sessionmaker
 
 from .models import Player, Score
+from ..utils.validation import clean_name
 
 
 class ScoreRepository:
@@ -17,6 +18,7 @@ class ScoreRepository:
 
         Games without points are ignored.
         """
+        name = clean_name(name)
         if points <= 0:
             return
         with self._session_factory.begin() as session:
